@@ -29,3 +29,16 @@ test("T8 (R3) Two customers have separate balances", () => {
 
 // MY TESTS (write these after the client change)
 // test("T9 (R8) ...", () => { ... });
+
+test("T9 (R1) The same phone number with a space instead of a dash is refused", () => {
+  const k = shop(); refused(k.addCustomer({ name: "Sara", phone: "0300 1", limit: 3000 }), "Second customer");
+});
+
+test("T10 (R8) Undo removes only the last entry and restores the old balance", () => {
+  const k = shop(); k.addUdhaar("0300-1", 1500, "2026-12-01"); k.addPayment("0300-1", 500, "2026-12-02");
+  accepted(k.undoLast(), "Undo"); equal(k.getBalance("0300-1"), 1500, "Balance");
+});
+
+test("T11 (R8, R6) Undo is refused when there are no entries", () => {
+  const k = shop(); refused(k.undoLast(), "Undo");
+});
