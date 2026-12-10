@@ -1,9 +1,9 @@
 // The rules only. This file does not touch the page or localStorage.
 
 function createKhata(savedData) {
-  // Loading savedData comes in Task 6.
-  const customers = [];
-  const entries = [];
+  // R7: start from the saved data, if there is any. Copies, so savedData is not changed.
+  const customers = savedData ? savedData.customers.map(c => ({ ...c })) : [];
+  const entries = savedData ? savedData.entries.map(e => ({ ...e })) : [];
 
   // "0300-1" and "0300 1" are the same number (R1).
   function cleanPhone(phone) {
@@ -83,5 +83,18 @@ function createKhata(savedData) {
     return { ok: true };
   }
 
-  return { addCustomer, addUdhaar, addPayment, getBalance, undoLast };
+  // Copies, so the page cannot change the khata by accident.
+  function getCustomers() {
+    return customers.map(c => ({ ...c }));
+  }
+
+  // R7: everything that needs to be saved.
+  function getData() {
+    return {
+      customers: getCustomers(),
+      entries: entries.map(e => ({ ...e }))
+    };
+  }
+
+  return { addCustomer, addUdhaar, addPayment, getBalance, getCustomers, undoLast, getData };
 }

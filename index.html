@@ -1,8 +1,76 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><title>Mini Khata</title></head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini Khata</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; background: #f6f5f1; color: #1d1d1b; margin: 0 auto; padding: 24px 16px; max-width: 880px; line-height: 1.4; }
+    h1 { margin: 0 0 16px; }
+    h2 { font-size: 1.1rem; margin: 0 0 12px; }
+    section { background: #fff; border: 1px solid #ddd9cf; border-radius: 8px; padding: 16px; }
+    .forms { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 16px; }
+    label { display: block; margin-bottom: 10px; font-size: 0.9rem; }
+    input, select { display: block; width: 100%; margin-top: 4px; padding: 8px; font: inherit; border: 1px solid #b9b5aa; border-radius: 6px; background: #fff; }
+    button { font: inherit; padding: 8px 14px; border: 1px solid #14614a; border-radius: 6px; background: #14614a; color: #fff; cursor: pointer; }
+    button.secondary { background: #fff; color: #14614a; }
+    .buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+    #message { padding: 10px 12px; border-radius: 6px; margin: 0 0 16px; }
+    #message:empty { display: none; }
+    #message.ok { background: #e3f2e8; color: #14532d; }
+    #message.error { background: #fdeaea; color: #8f1d1d; }
+    .list-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .list-head h2 { margin: 0; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid #eae7de; }
+    th:nth-child(n+3), td:nth-child(n+3) { text-align: right; }
+  </style>
+</head>
 <body>
   <h1>Mini Khata</h1>
-  <p>Not built yet. Write the specs first.</p>
+  <p id="message" role="status"></p>
+
+  <div class="forms">
+    <section>
+      <h2>Add a customer</h2>
+      <form id="customer-form" novalidate>
+        <label>Name <input id="name"></label>
+        <label>Phone <input id="phone" type="tel"></label>
+        <label>Udhaar limit (Rs) <input id="limit" inputmode="numeric"></label>
+        <button type="submit">Add customer</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Udhaar or payment</h2>
+      <form id="entry-form" novalidate>
+        <label>Customer <select id="customer"></select></label>
+        <label>Amount (Rs) <input id="amount" inputmode="numeric"></label>
+        <label>Date <input id="date" type="date"></label>
+        <div class="buttons">
+          <button type="submit" value="udhaar">Add udhaar</button>
+          <button type="submit" value="payment" class="secondary">Receive payment</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <section>
+    <div class="list-head">
+      <h2>Who owes you</h2>
+      <button type="button" id="undo" class="secondary">Undo last entry</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Name</th><th>Phone</th><th>Limit (Rs)</th><th>Balance (Rs)</th></tr></thead>
+        <tbody id="list"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <script src="logic.js"></script>
+  <script src="ui.js"></script>
 </body>
 </html>

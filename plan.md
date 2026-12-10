@@ -42,5 +42,5 @@ All are in `logic.js`. The "add" functions and `undoLast` return `{ ok: true }` 
 
 ## How we will test
 - Open `tests.html` in the browser. T1 to T8 must pass.
-- Add our own tests at the bottom of `tests.js` for phone matching (R1) and undo (R8).
+- first complete the test for the rules from R1 to R7 we will aAdd our own tests at the bottom of `tests.js` for phone matching (R1) and undo (R8) later. I will tell you once R1 AND R7 are done
 - By hand in `index.html`: refused actions show a message, a future date is refused, and data is still there after a refresh.

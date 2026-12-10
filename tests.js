@@ -42,3 +42,9 @@ test("T10 (R8) Undo removes only the last entry and restores the old balance", (
 test("T11 (R8, R6) Undo is refused when there are no entries", () => {
   const k = shop(); refused(k.undoLast(), "Undo");
 });
+
+test("T12 (R7) Saved data brings back customers and balances", () => {
+  const k = shop(); k.addUdhaar("0300-1", 1500, "2026-12-01");
+  const again = createKhata(JSON.parse(JSON.stringify(k.getData())));
+  equal(again.getBalance("0300-1"), 1500, "Balance");
+});
