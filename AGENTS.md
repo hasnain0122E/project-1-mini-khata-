@@ -24,7 +24,7 @@
 - The three "add" functions return `{ ok: true }` or `{ ok: false, error: "clear message" }`
 
 ## My rules (add 3 to 5 of your own)
-Write rules about HOW AI should work, not new features.
--
--
--
+- Explain each change in simple words after every task.
+- Wait for approval before pushing the code
+- Run the tests after each task and show me the result.
+- Dont modify or apply any changes in the client-brief.md file
