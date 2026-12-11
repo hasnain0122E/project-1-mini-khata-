@@ -66,7 +66,7 @@ function showCustomers() {
 
   for (const c of customers) {
     const row = list.insertRow();
-    for (const value of [c.name, c.phone, c.limit, khata.getBalance(c.phone)]) {
+    for (const value of [c.name, c.phone, c.limit, khata.getBalance(c.phone), khata.getLastDate(c.phone) || "-"]) {
       row.insertCell().textContent = value.toLocaleString("en-PK");
     }
     select.add(new Option(c.name + " (" + c.phone + ")", c.phone));
@@ -74,7 +74,7 @@ function showCustomers() {
 
   if (!customers.length) {
     const cell = list.insertRow().insertCell();
-    cell.colSpan = 4;
+    cell.colSpan = 5;
     cell.textContent = "No customers yet.";
   }
 

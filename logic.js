@@ -41,6 +41,12 @@ function createKhata(savedData) {
       .reduce((total, e) => e.type === "udhaar" ? total + e.amount : total - e.amount, 0);
   }
 
+  // R9: the date of this customer's latest added entry, or "" if there is none.
+  function getLastDate(phone) {
+    const own = entries.filter(e => cleanPhone(e.phone) === cleanPhone(phone));
+    return own.length ? own[own.length - 1].date : "";
+  }
+
   function addUdhaar(phone, amount, date) {
     const customer = findCustomer(phone);
 
@@ -96,5 +102,5 @@ function createKhata(savedData) {
     };
   }
 
-  return { addCustomer, addUdhaar, addPayment, getBalance, getCustomers, undoLast, getData };
+  return { addCustomer, addUdhaar, addPayment, getBalance, getLastDate, getCustomers, undoLast, getData };
 }

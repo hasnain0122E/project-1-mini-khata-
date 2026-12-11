@@ -34,6 +34,7 @@ All are in `logic.js`. The "add" functions and `undoLast` return `{ ok: true }` 
 | `addPayment(phone, amount, date)` | Checks amount and balance, then adds | R2, R5, R6 |
 | `getBalance(phone)` | All udhaar minus all payments | R3 |
 | `getCustomers()` | List of customers, for the page | R3 |
+| `getLastDate(phone)` | Date of the latest added entry, or `""` if none | R9 |
 | `undoLast()` | Removes the latest entry | R8, R6 |
 | `getData()` | Returns the data to save | R7 |
 
